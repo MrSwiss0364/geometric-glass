@@ -2,27 +2,55 @@
 
 A dark, translucent Discord theme maintained by [MrSwiss0364](https://github.com/MrSwiss0364). Designed around a teal and violet geometric wallpaper, with adjustable glass opacity and a standalone stylesheet.
 
+## Features
+
+- Translucent dark interface with adjustable panel opacity.
+- Included geometric wallpaper, hosted directly on GitHub.
+- Customisable accent colour and wallpaper dimming.
+- Standalone CSS with no external theme imports.
+
 ## Installation (Vencord)
 
 1. Open Discord Settings > Themes (under Vencord).
-2. In Online Themes, paste the URL below and apply it. Alternatively, install the CSS file in your local themes folder.
+2. Under Online Themes, paste the following URL and apply it:
 
 ```text
 https://raw.githubusercontent.com/MrSwiss0364/geometric-glass/main/geometric-glass.theme.css
 ```
 
+Alternatively, download [geometric-glass.theme.css](geometric-glass.theme.css) and place it in your local themes folder.
+
 Use a dark Discord appearance and disable other themes when troubleshooting.
 
 ## Wallpaper
 
-Upload your chosen wallpaper as `background.png` to the root of this repository. The CSS will load it from the raw GitHub URL. The temporary Discord attachment link may expire; a teal/violet gradient is included as a final fallback. You may remove the temporary URL after uploading the wallpaper (set `--gg-temporary-image: none;`).
+The default wallpaper is included in this repository as [backround.jpg](backround.jpg). It is loaded directly from GitHub, so no separate image download or upload is required.
+
+![Default Geometric Glass wallpaper](backround.jpg)
+
+To use a different wallpaper, change the `--background-url` variable in the stylesheet to a direct image URL. A teal and violet gradient is included as a fallback. The legacy Discord attachment fallback can be disabled by setting `--gg-temporary-image: none;`.
 
 ## Customisation
 
-Edit the variables at the top of `geometric-glass.theme.css`. Lower `--opacity` for more visible wallpaper, and increase it for darker panels. `--gg-wallpaper-dim` controls the dimming overlay and `--gg-accent` controls the accent colour.
+Edit the variables at the top of `geometric-glass.theme.css`.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| `--light-opacity` | 0.2 | Light glass panel opacity |
+| `--opacity` | 0.5 | Main glass panel opacity |
+| `--dark-opacity` | 0.75 | Dark glass panel opacity |
+| `--gg-wallpaper-dim` | 0.12 | Wallpaper dimming overlay |
+| `--gg-accent` | `#72dedb` | Accent colour |
+| `--background-url` | `backround.jpg` (GitHub URL) | Wallpaper image |
+
+Lower opacity values make the wallpaper more visible. Higher values darken the panels with the default black background colour.
+
+## Development status
+
+Geometric Glass is a work in progress. Discord interface updates may affect theme compatibility.
 
 ## Credits and licence
 
-Geometric Glass is a reworked theme inspired by [Vibrant Glass](https://github.com/Kayno0o/vibrant-glass-theme), originally created by Kaynooo (Kayno0o). Thanks to the original developer for the glass theme concept and customisation approach. The upstream MIT copyright and permission notice are retained in [LICENSE](LICENSE).
+Geometric Glass is a reworked theme based on [Vibrant Glass](https://github.com/Kayno0o/vibrant-glass-theme), originally created by Kaynooo (Kayno0o). Thanks to the original developer for the glass theme concept and customisation approach.
 
-The theme is a work in progress; Discord UI updates can affect selectors. Wallpaper is not included in this distribution.
+The upstream MIT copyright and permission notice are retained in [LICENSE](LICENSE).
