@@ -1,0 +1,129 @@
+/**
+ * @name Geometric Glass
+ * @version 1.0.0
+ * @description A teal and violet geometric wallpaper with translucent dark panels for Discord.
+ * @author MrSwiss0364
+ * @source https://github.com/MrSwiss0364/geometric-glass
+ * @website https://github.com/MrSwiss0364/geometric-glass
+ * @authorLink https://github.com/MrSwiss0364
+ */
+
+/*
+ * Geometric Glass — maintained by MrSwiss0364.
+ * Standalone background and glass styling; no external CSS imports.
+ */
+
+/* ======================== CUSTOMISATION ======================== */
+:root {
+    --window-name: "Geometric Glass";
+    --window-name-color: #ffffff;
+
+    /* Upload the wallpaper as background.png in the repository root. */
+    --background-url: url("https://raw.githubusercontent.com/MrSwiss0364/geometric-glass/main/background.png");
+
+    /* Temporary fallback; remove this line's URL once GitHub hosts the image. */
+    --gg-temporary-image: url("https://cdn.discordapp.com/attachments/821319316883898420/1581324027254022318/Dreamy_Hexagon_Mosaic_in_Teal_and_Violet.png?ex=6b1eb243&is=6b1d60c3&hm=197d7922e6161e2ddc4a6f6dd604b82319d8589c40c5d3a7655eff92b7efe6a2&");
+
+    --background-color: 0, 0, 0;
+    --light-opacity: 0.2;
+    --opacity: 0.5;
+    --dark-opacity: 0.75;
+    --gg-wallpaper-dim: 0.12;
+    --gg-accent: #72dedb;
+    --gg-border: rgba(255, 255, 255, 0.10);
+    --gg-glass: rgba(var(--background-color), var(--opacity));
+    --gg-glass-light: rgba(var(--background-color), var(--light-opacity));
+    --gg-glass-dark: rgba(var(--background-color), var(--dark-opacity));
+}
+
+/* =========================== WALLPAPER ========================= */
+/* Paint the entire app rather than relying on a single old Discord class. */
+#app-mount {
+    background-color: #111421 !important;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, var(--gg-wallpaper-dim)), rgba(0, 0, 0, var(--gg-wallpaper-dim))),
+        var(--background-url),
+        var(--gg-temporary-image),
+        linear-gradient(135deg, #103537, #171b30 48%, #322047) !important;
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+}
+
+/* ============================ COLOURS ========================== */
+/* Dark, Darker and Midnight appearances; leave profile themes alone. */
+:is(.theme-dark, .theme-darker, .theme-midnight):not(.custom-user-profile-theme) {
+    --background-primary: var(--gg-glass);
+    --background-secondary: var(--gg-glass);
+    --background-secondary-alt: var(--gg-glass-light);
+    --background-tertiary: var(--gg-glass-light);
+    --background-accent: var(--gg-glass);
+    --background-floating: var(--gg-glass-dark);
+    --background-base-lowest: transparent;
+    --background-base-lower: transparent;
+    --background-base-low: transparent;
+    --background-surface-high: var(--gg-glass);
+    --background-surface-higher: var(--gg-glass-dark);
+    --background-surface-highest: var(--gg-glass-dark);
+    --bg-base-primary: transparent;
+    --bg-base-secondary: transparent;
+    --bg-base-tertiary: transparent;
+    --app-frame-background: transparent;
+    --chat-background-default: transparent;
+    --chat-border: var(--gg-border);
+    --channeltextarea-background: var(--gg-glass);
+    --background-modifier-hover: rgba(255, 255, 255, 0.08);
+    --background-modifier-selected: rgba(255, 255, 255, 0.13);
+    --background-modifier-active: rgba(255, 255, 255, 0.12);
+    --text-link: var(--gg-accent);
+}
+
+/* ======================== APP SURFACES ========================= */
+/* Prefix matching accommodates changing class hashes (old and new). */
+#app-mount :is([class^="app_"], [class^="app-"],
+    [class^="bg_"], [class^="bg-"], [class^="appAsidePanelWrapper_"],
+    [class^="layers_"], [class^="layer_"], [class^="base_"],
+    [class^="content__5e434"], [class^="page__5e434"],
+    [class^="notAppAsidePanel_"], [class^="chatContainer_"],
+    [class^="chat_"], [class^="chatContent_"], [class^="chatGradientBase_"],
+    [class^="chatGradient_"], [class^="messagesWrapper_"],
+    [class^="peopleColumn_"], [class^="privateChannels_"],
+    [class^="membersWrap_"], [class^="members_"], [class^="member_"],
+    [class^="sidebar_"], [class^="sidebarList_"]) {
+    background: transparent !important;
+}
+
+/* A translucent main workspace with independent darker side panels. */
+#app-mount :is([class^="chatContent_"], [class^="peopleColumn_"]) {
+    background-color: var(--gg-glass-light) !important;
+}
+#app-mount :is([class^="guilds_"], [class^="sidebarList_"],
+    [class^="membersWrap_"], [class^="panels_"]) {
+    background-color: var(--gg-glass) !important;
+}
+#app-mount [class^="channelTextArea_"] {
+    background-color: var(--gg-glass) !important;
+}
+#app-mount [class^="channelTextArea_"] [class^="scrollableContainer_"] {
+    background-color: transparent !important;
+}
+#app-mount :is([class^="channelTextArea_"]) {
+    border-color: var(--gg-border);
+}
+
+/* Keep contextual menus legible. */
+#app-mount :is([role="menu"], [class^="messagesPopoutWrap_"],
+    [class^="recentMentionsPopout_"]) {
+    background-color: var(--gg-glass-dark) !important;
+    backdrop-filter: blur(18px);
+}
+
+/* Optional title branding; modern title bars may not expose this element. */
+#app-mount :is([class^="titleBar_"], [class^="titleBar-"]) :is([class^="wordmark_"], [class^="wordmark-"])::after {
+    content: var(--window-name);
+    color: var(--window-name-color);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 8px;
+}
