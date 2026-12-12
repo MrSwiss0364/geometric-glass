@@ -19,7 +19,7 @@
     --window-name-color: #ffffff;
 
     /* Upload the wallpaper as background.png in the repository root. */
-    --background-url: url("https://raw.githubusercontent.com/MrSwiss0364/geometric-glass/main/background.png");
+    --background-url: url("https://raw.githubusercontent.com/MrSwiss0364/geometric-glass/main/backround.jpg");
 
     /* Temporary fallback; remove this line's URL once GitHub hosts the image. */
     --gg-temporary-image: url("https://cdn.discordapp.com/attachments/821319316883898420/1581324027254022318/Dreamy_Hexagon_Mosaic_in_Teal_and_Violet.png?ex=6b1eb243&is=6b1d60c3&hm=197d7922e6161e2ddc4a6f6dd604b82319d8589c40c5d3a7655eff92b7efe6a2&");
