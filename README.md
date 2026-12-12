@@ -51,6 +51,10 @@ Geometric Glass is a work in progress. Discord interface updates may affect them
 
 ## Credits and licence
 
-Geometric Glass is a reworked theme based on [Vibrant Glass](https://github.com/Kayno0o/vibrant-glass-theme), originally created by Kaynooo (Kayno0o). Thanks to the original developer for the glass theme concept and customisation approach.
+Geometric Glass is a continuation of [Vibrant Glass](https://github.com/Kayno0o/vibrant-glass-theme), originally created by Kaynooo (Kayno0o).
+
+I really liked the original theme and its glass aesthetic, but it had not been updated for some time and parts of it no longer worked with newer versions of Discord. Rather than letting a great theme disappear, I decided to update it, restore its functionality and put my own spin on it under the name Geometric Glass.
+
+Full credit goes to Kaynooo for the original theme and design concept. Geometric Glass is independently maintained by MrSwiss0364.
 
 The upstream MIT copyright and permission notice are retained in [LICENSE](LICENSE).
